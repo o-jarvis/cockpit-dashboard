@@ -4,14 +4,14 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-interface MenuItem {
+export interface MenuItem {
   id: string;
   label: string;
   icon: React.ReactNode;
   href: string;
 }
 
-interface SidebarProps {
+export interface SidebarProps {
   menuItems: MenuItem[];
   profile?: {
     name: string;

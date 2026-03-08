@@ -2,11 +2,28 @@
   "name": "cockpit-dashboard",
   "version": "0.1.0",
   "private": true,
+  "description": "A modern dashboard template built with Next.js 14, TypeScript, and shadcn/ui components",
+  "keywords": [
+    "nextjs",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "shadcn",
+    "dashboard"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/cockpit-dashboard.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "lint:fix": "next lint --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,md}\""
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",

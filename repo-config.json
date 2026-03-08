@@ -1,0 +1,8 @@
+{
+  "name": "cockpit-dashboard",
+  "description": "Cockpit Dashboard - A modern dashboard template built with Next.js 14, TypeScript, and shadcn/ui",
+  "private": false,
+  "auto_init": true,
+  "gitignore_template": "Node",
+  "license_template": "mit"
+}

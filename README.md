@@ -1,8 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎮 Cockpit Dashboard
 
-## Getting Started
+[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![shadcn/ui](https://img.shields.io/badge/shadcn/ui-0.10.0-000000?logo=stroke)](https://ui.shadcn.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.3-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
 
-First, run the development server:
+A modern dashboard template built with Next.js 14, TypeScript, and shadcn/ui components.
+
+## ✨ Features
+
+- ⚡ **Next.js 14 App Router** - Server-side rendering and static site generation
+- ⚛️ **React 18** - Latest React features and improvements
+- 📘 **TypeScript** - Full type safety and autocompletion
+- 🎨 **Tailwind CSS** - Utility-first CSS framework
+- 🧩 **shadcn/ui** - Beautifully designed components
+- 🧹 **ESLint + Prettier** - Code quality and formatting
+- 📱 **Responsive Design** - Mobile-first approach
+- 🌙 **Dark Mode** - Built-in dark mode support
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm/yarn/pnpm/bun
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/your-username/cockpit-dashboard.git
+cd cockpit-dashboard
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+# or
+bun install
+```
+
+3. Run the development server:
 
 ```bash
 npm run dev
@@ -14,23 +58,97 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+cockpit-dashboard/
+├── src/
+│   ├── app/              # Next.js App Router pages
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   └── globals.css
+│   ├── components/       # React components
+│   │   ├── ui/          # shadcn/ui components
+│   │   └── layout/      # Layout components
+│   └── lib/             # Utility functions
+├── .eslintrc.json       # ESLint configuration
+├── .prettierrc          # Prettier configuration
+├── next.config.mjs      # Next.js configuration
+├── package.json         # Dependencies
+└── tsconfig.json        # TypeScript configuration
+```
 
-## Learn More
+## 🔧 Available Scripts
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev           # Start development server
+npm run build         # Create production build
+npm start             # Run production server
+npm run lint          # Run ESLint
+npm run format        # Format code with Prettier
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Customization
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Colors
 
-## Deploy on Vercel
+Edit `tailwind.config.ts` to customize the color palette:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```typescript
+colors: {
+  blue: {
+    50: '#EFF6FF',
+    100: '#DBEAFE',
+    // ... custom blue colors
+  },
+  // ... other colors
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Components
+
+Add new shadcn/ui components:
+
+```bash
+npx shadcn@latest add [component-name]
+```
+
+## 📦 Tech Stack
+
+- **Framework**: [Next.js 14](https://nextjs.org/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Components**: [shadcn/ui](https://ui.shadcn.com/)
+- **Build Tool**: [Vite](https://vitejs.dev/)
+- **Linting**: [ESLint](https://eslint.org/)
+- **Formatting**: [Prettier](https://prettier.io/)
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow the conventional commit format.
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Follow the [Conventional Commits](https://www.conventionalcommits.org/) specification
+4. Push your changes (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [shadcn/ui](https://ui.shadcn.com/) for the amazing component library
+- [Next.js](https://nextjs.org/) for the incredible framework
+- [Tailwind CSS](https://tailwindcss.com/) for the utility-first CSS framework
+
+## 📞 Support
+
+For support, join our Discord community or create an issue in the repository.
+
+---
+
+⭐️ If you like this project, please give it a star on GitHub!

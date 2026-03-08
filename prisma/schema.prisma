@@ -1,0 +1,32 @@
+// Prisma schema for User Authentication System
+// SQLite database schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id             String     @id @default(cuid())
+  email          String     @unique
+  name           String?
+  hashedPassword String
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime @updatedAt
+  sessions       Session[]
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  expiresAt  DateTime
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

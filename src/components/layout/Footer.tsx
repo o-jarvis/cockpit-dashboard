@@ -9,15 +9,17 @@ interface FooterProps {
   className?: string;
 }
 
-const Footer: React.FC<FooterProps> = ({ 
+const Footer: React.FC<FooterProps> = ({
   copyright = '© 2024 锋维智能. All rights reserved.',
   links = [],
-  className = '' 
+  className = '',
 }) => {
   return (
-    <footer className={`bg-white border-t border-gray-200 py-4 px-6 ${className}`}>
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="text-sm text-gray-500 text-center md:text-left">
+    <footer
+      className={`border-t border-gray-200 bg-white px-6 py-4 ${className}`}
+    >
+      <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+        <div className="text-center text-sm text-gray-500 md:text-left">
           {copyright}
         </div>
 
@@ -27,7 +29,7 @@ const Footer: React.FC<FooterProps> = ({
               <Link
                 key={index}
                 href={link.href}
-                className="text-sm text-gray-500 hover:text-blue-600 transition-colors"
+                className="text-sm text-gray-500 transition-colors hover:text-blue-600"
               >
                 {link.label}
               </Link>

@@ -9,43 +9,57 @@ interface HeaderProps {
   className?: string;
 }
 
-const Header: React.FC<HeaderProps> = ({ 
-  title = '锋维智能', 
+const Header: React.FC<HeaderProps> = ({
+  title = '锋维智能',
   logo,
-  className = '' 
+  className = '',
 }) => {
   return (
-    <header className={`flex items-center justify-between px-6 py-4 bg-white border-b border-gray-200 ${className}`}>
+    <header
+      className={`flex items-center justify-between border-b border-gray-200 bg-white px-6 py-4 ${className}`}
+    >
       <div className="flex items-center gap-3">
         {logo || (
-          <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-lg">F</span>
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600">
+            <span className="text-lg font-bold text-white">F</span>
           </div>
         )}
         <span className="text-xl font-semibold text-gray-900">{title}</span>
       </div>
 
       <nav className="flex items-center gap-6">
-        <Link href="/" className="text-gray-600 hover:text-blue-600 hover:bg-gray-50 px-3 py-2 rounded-md transition-colors">
+        <Link
+          href="/"
+          className="rounded-md px-3 py-2 text-gray-600 transition-colors hover:bg-gray-50 hover:text-blue-600"
+        >
           首页
         </Link>
-        <Link href="/income" className="text-gray-600 hover:text-blue-600 hover:bg-gray-50 px-3 py-2 rounded-md transition-colors">
+        <Link
+          href="/income"
+          className="rounded-md px-3 py-2 text-gray-600 transition-colors hover:bg-gray-50 hover:text-blue-600"
+        >
           收入
         </Link>
-        <Link href="/cost" className="text-gray-600 hover:text-blue-600 hover:bg-gray-50 px-3 py-2 rounded-md transition-colors">
+        <Link
+          href="/cost"
+          className="rounded-md px-3 py-2 text-gray-600 transition-colors hover:bg-gray-50 hover:text-blue-600"
+        >
           成本
         </Link>
-        <Link href="/time" className="text-gray-600 hover:text-blue-600 hover:bg-gray-50 px-3 py-2 rounded-md transition-colors">
+        <Link
+          href="/time"
+          className="rounded-md px-3 py-2 text-gray-600 transition-colors hover:bg-gray-50 hover:text-blue-600"
+        >
           时间
         </Link>
       </nav>
 
       <div className="flex items-center gap-3">
-        <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm font-medium">
+        <button className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700">
           <span>今日日志</span>
         </button>
-        <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center cursor-pointer hover:bg-gray-300 transition-colors">
-          <span className="text-gray-600 font-medium text-sm">锋</span>
+        <div className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gray-200 transition-colors hover:bg-gray-300">
+          <span className="text-sm font-medium text-gray-600">锋</span>
         </div>
       </div>
     </header>

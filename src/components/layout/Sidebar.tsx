@@ -21,20 +21,22 @@ export interface SidebarProps {
   className?: string;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ 
-  menuItems, 
+const Sidebar: React.FC<SidebarProps> = ({
+  menuItems,
   profile,
-  className = '' 
+  className = '',
 }) => {
   const pathname = usePathname();
 
   return (
-    <aside className={`w-64 bg-gray-50 border-r border-gray-200 flex flex-col ${className}`}>
+    <aside
+      className={`flex w-64 flex-col border-r border-gray-200 bg-gray-50 ${className}`}
+    >
       {/* Logo 区域 */}
-      <div className="px-6 py-4 border-b border-gray-200">
+      <div className="border-b border-gray-200 px-6 py-4">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-lg">F</span>
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600">
+            <span className="text-lg font-bold text-white">F</span>
           </div>
           <span className="text-xl font-semibold text-gray-900">锋维智能</span>
         </div>
@@ -49,9 +51,9 @@ const Sidebar: React.FC<SidebarProps> = ({
               <li key={item.id}>
                 <Link
                   href={item.href}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${
-                    isActive 
-                      ? 'bg-blue-600 text-white' 
+                  className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ${
+                    isActive
+                      ? 'bg-blue-600 text-white'
                       : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                   }`}
                 >
@@ -68,28 +70,32 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       {/* 用户资料区域 */}
       {profile && (
-        <div className="px-4 py-4 border-t border-gray-200">
+        <div className="border-t border-gray-200 px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-              <span className="text-blue-600 font-medium text-lg">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100">
+              <span className="text-lg font-medium text-blue-600">
                 {profile.name.charAt(0)}
               </span>
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-gray-900">
                 {profile.name}
               </p>
-              <p className="text-xs text-gray-500 truncate">
-                {profile.email}
-              </p>
+              <p className="truncate text-xs text-gray-500">{profile.email}</p>
             </div>
           </div>
           <div className="mt-3 space-y-1">
-            <Link href="/settings" className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors">
+            <Link
+              href="/settings"
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+            >
               <span>⚙️</span>
               <span>设置</span>
             </Link>
-            <Link href="/help" className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors">
+            <Link
+              href="/help"
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+            >
               <span>❓</span>
               <span>帮助</span>
             </Link>

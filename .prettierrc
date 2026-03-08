@@ -3,22 +3,5 @@
   "singleQuote": true,
   "tabWidth": 2,
   "trailingComma": "es5",
-  "importOrder": [
-    "^(react|next)",
-    "^react-|next$",
-    "",
-    "^@radix-ui/",
-    "",
-    "^@/lib/",
-    "^@/components/",
-    "^@/hooks/",
-    "^@/utils/",
-    "",
-    "^[./]"
-  ],
-  "importOrderSeparation": true,
-  "importOrderSortSpecifiers": true,
-  "plugins": [
-    "prettier-plugin-tailwindcss"
-  ]
+  "plugins": ["prettier-plugin-tailwindcss"]
 }

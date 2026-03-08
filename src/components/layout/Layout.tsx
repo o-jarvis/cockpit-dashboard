@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
+
+import Footer from './Footer';
 import Header from './Header';
 import Sidebar, { MenuItem } from './Sidebar';
-import Footer from './Footer';
 
 interface LayoutProps {
   children: React.ReactNode;

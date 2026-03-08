@@ -1,0 +1,106 @@
+{
+  "extends": [
+    "next/core-web-vitals",
+    "next/typescript",
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:react/recommended",
+    "plugin:import/typescript",
+    "prettier"
+  ],
+  "plugins": [
+    "@typescript-eslint",
+    "import",
+    "unused-imports"
+  ],
+  "rules": {
+    "unused-imports/no-unused-imports": "warn",
+    "react/react-in-jsx-scope": "off",
+    "react/prop-types": "off",
+    "@typescript-eslint/explicit-module-boundary-types": "off",
+    "@typescript-eslint/no-explicit-any": "warn",
+    "@typescript-eslint/no-unused-vars": "off",
+    "import/order": [
+      "warn",
+      {
+        "alphabetize": {
+          "caseInsensitive": true,
+          "order": "asc"
+        },
+        "groups": [
+          "builtin",
+          "external",
+          "parent",
+          "sibling",
+          "index"
+        ],
+        "pathGroups": [
+          {
+            "group": "external",
+            "pattern": "react"
+          },
+          {
+            "group": "external",
+            "pattern": "react-dom"
+          },
+          {
+            "group": "external",
+            "pattern": "next"
+          },
+          {
+            "group": "external",
+            "pattern": "next/**"
+          },
+          {
+            "group": "external",
+            "pattern": "classnames"
+          },
+          {
+            "group": "external",
+            "pattern": "clsx"
+          },
+          {
+            "group": "internal",
+            "pattern": "@/lib/*"
+          },
+          {
+            "group": "internal",
+            "pattern": "@/components/*"
+          },
+          {
+            "group": "internal",
+            "pattern": "@/hooks/*"
+          },
+          {
+            "group": "internal",
+            "pattern": "@/utils/*"
+          }
+        ],
+        "pathGroupsExcludedImportTypes": [
+          "react",
+          "react-dom",
+          "next",
+          "classnames",
+          "clsx"
+        ],
+        "newlines-between": "always"
+      }
+    ]
+  },
+  "settings": {
+    "react": {
+      "version": "detect"
+    },
+    "import/resolver": {
+      "typescipt": {
+        "project": "./tsconfig.json"
+      }
+    }
+  },
+  "ignorePatterns": [
+    ".next/",
+    "node_modules/",
+    "dist/",
+    ".eslintrc.cjs"
+  ]
+}

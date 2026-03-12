@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
     const trendResults = trendStmt.all(...params) as any[]
 
     // Get category breakdown
-    const categoryQuery = `
+    let categoryQuery = `
       SELECT 
         category,
         SUM(amount) as total,
@@ -63,12 +63,18 @@ export async function GET(request: NextRequest) {
       FROM revenues
     `
     
-    let categoryParams = params
+    let categoryParams: any[] = []
     if (startDate || endDate) {
       const whereConditions: string[] = []
       
-      if (startDate) whereConditions.push('date >= ?')
-      if (endDate) whereConditions.push('date <= ?')
+      if (startDate) {
+        whereConditions.push('date >= ?')
+        categoryParams.push(startDate)
+      }
+      if (endDate) {
+        whereConditions.push('date <= ?')
+        categoryParams.push(endDate)
+      }
       
       categoryQuery += ' WHERE ' + whereConditions.join(' AND')
     }

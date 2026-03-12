@@ -170,7 +170,7 @@ export function ChartSection({ isEmpty = false }: ChartSectionProps) {
                   boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
                 }}
                 itemStyle={{ color: '#374151' }}
-                formatter={(value: number) => [`¥${value.toLocaleString()}`, '']}
+                formatter={(value: any) => [`¥${Number(value).toLocaleString()}`, '']}
               />
               <Legend 
                 wrapperStyle={{ paddingTop: '20px' }}

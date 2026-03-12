@@ -1,8 +1,9 @@
 # Vercel 部署准备报告
 
-**项目:** dashboard-mvp  
-**生成时间:** 2026-03-12  
-**状态:** 准备就绪
+**项目:** dashboard-mvp (一人公司可视化全自动驾驶舱)  
+**生成时间:** 2026-03-12 21:05  
+**状态:** ✅ 代码已推送，准备部署  
+**GitHub:** https://github.com/o-jarvis/cockpit-dashboard
 
 ---
 
@@ -58,10 +59,52 @@ const nextConfig = {
 
 **当前项目使用 SQLite (`file:./dev.db`)，Vercel 不支持持久化 SQLite 文件！**
 
-**部署前必须:**
-1. 迁移到 PostgreSQL (推荐 Vercel Postgres 或 Neon/Supabase)
-2. 更新 Prisma schema
-3. 更新 `.env` 配置
+**解决方案（2 选 1）：**
+
+**方案 A：使用 Vercel Postgres（推荐）**
+1. 在 Vercel Dashboard 添加 Vercel Postgres 插件
+2. 更新 `DATABASE_URL` 为 PostgreSQL 连接字符串
+3. 运行 `npx prisma migrate deploy`
+
+**方案 B：使用外部 SQLite（测试用）**
+- 使用 Neon/Supabase 免费 PostgreSQL
+- 或暂时用内存数据库演示
+
+---
+
+## 🚀 快速部署步骤
+
+### 步骤 1：登录 Vercel
+```bash
+npm i -g vercel
+vercel login
+```
+
+### 步骤 2：导入项目
+1. 访问 https://vercel.com/new
+2. 导入 GitHub 仓库：`o-jarvis/cockpit-dashboard`
+3. 选择框架：Next.js（自动识别）
+
+### 步骤 3：配置环境变量
+在 Vercel Dashboard → Settings → Environment Variables 添加：
+
+```
+DATABASE_URL=postgresql://user:pass@host:5432/db
+JWT_SECRET=your-jwt-secret-key-min-32-chars
+NEXTAUTH_URL=https://your-project.vercel.app
+NEXTAUTH_SECRET=openssl-rand-base64-32-chars
+```
+
+### 步骤 4：部署
+```bash
+cd /opt/openclaw/workers/dashboard-mvp
+vercel --prod
+```
+
+### 步骤 5：验证
+- 访问部署 URL
+- 测试用户注册/登录
+- 测试收入数据 CRUD
 
 ---
 
